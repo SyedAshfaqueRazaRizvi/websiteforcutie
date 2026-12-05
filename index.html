@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Secret 🔒</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #f6d365 100%);
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      width: 100%;
+      max-width: 440px;
+      padding: 34px 26px;
+      border-radius: 26px;
+      box-shadow: 0 20px 50px rgba(214, 51, 108, 0.2);
+      text-align: center;
+      position: relative;
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    .progress-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f3d1dc;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 26px;
+      border-radius: 10px;
+      background: #ff4d6d;
+    }
+
+    .gif-box img {
+      width: 145px;
+      height: 145px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      border-radius: 16px;
+    }
+
+    .lock-icon {
+      font-size: 3.4rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #fff0f3;
+      color: #ff4d6d;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      color: #2b2d42;
+      margin-bottom: 10px;
+      line-height: 1.32;
+    }
+
+    .sub-nickname {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ff4d6d;
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: #5c6075;
+      font-size: 0.97rem;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    /* Lock Input Styling */
+    .pass-input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid #ffd6e0;
+      border-radius: 14px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      background: #fff9fb;
+      color: #333;
+      transition: border-color 0.2s;
+    }
+
+    .pass-input:focus {
+      border-color: #ff4d6d;
+    }
+
+    .hint-link {
+      display: block;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #888;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .error-msg {
+      color: #e63946;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 24px rgba(255, 77, 109, 0.45);
+    }
+
+    /* Checklist Styling (Page 2) */
+    .perk-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .perk-item {
+      background: #fff5f7;
+      border: 1.5px solid #ffd6e0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.91rem;
+      color: #333;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .perk-item input {
+      margin-top: 3px;
+      accent-color: #ff4d6d;
+    }
+
+    .perk-item:hover {
+      background: #ffe5ec;
+    }
+
+    /* Page 3 Proposal Buttons */
+    .proposal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      min-height: 52px;
+      position: relative;
+    }
+
+    #noBtn {
+      background: #edf2f4;
+      color: #555;
+      border: none;
+      padding: 14px 26px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: left 0.12s ease, top 0.12s ease;
+      z-index: 50;
+    }
+
+    .tease-toast {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #ff4d6d;
+      font-weight: 700;
+      min-height: 24px;
+    }
+
+    /* Page 4 Certificate */
+    .certificate {
+      background: #fff9fb;
+      border: 2px dashed #ff8fa3;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 22px;
+      text-align: left;
+      font-size: 0.91rem;
+      color: #333;
+      line-height: 1.65;
+    }
+
+    .certificate-title {
+      font-weight: 800;
+      color: #d6336c;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: fixed;
+      font-size: 1.5rem;
+      animation: floatUp 3s linear forwards;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.6); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="mainCard">
+    <!-- Top Page Indicator (Hidden while locked) -->
+    <div class="progress-dots hidden" id="progressDots">
+      <div class="dot active" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+      <div class="dot" id="dot3"></div>
+      <div class="dot" id="dot4"></div>
+    </div>
+
+    <!-- LOCK SCREEN -->
+    <div id="lockScreen">
+      <div class="lock-icon">🔐</div><br>
+      <span class="tag">Secret Password</span>
+      <h1>Aap mere kya ban rahe ho?? 👀</h1>
+      <p>
+        Sirf mere special insaan ke liye hai ye. Sahi jawab type karo unlock karne ke liye 🤫
+      </p>
+      <input
+        type="text"
+        id="passwordInput"
+        class="pass-input"
+        placeholder="Type your answer here..."
+        onkeypress="if(event.key === 'Enter') checkPassword()"
+      />
+      <button class="btn-primary" onclick="checkPassword()">Unlock Secret 🔓</button>
+      <span class="hint-link" onclick="showHint()">Need a hint? 👀</span>
+      <div class="error-msg" id="lockMessage"></div>
+    </div>
+
+    <!-- PAGE 1: Option A (Sweet & Secretive) -->
+    <div id="page1" class="hidden">
+      <div class="gif-box">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cWVrMDhtNjVuM3A4dGNxa2g2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute shy character" />
+      </div>
+      <span class="tag">For Your Eyes Only 🔒</span>
+      <h1>Shhh... this stays strictly between us 🤫</h1>
+      <p>
+        Nobody else knows about this, and that makes it even better. Since you already know how much I love you—and you clearly have zero issues with it—I made a tiny secret proposal just for you.
+      </p>
+      <button class="btn-primary" onclick="goToPage(2)">Okay, show me 👀</button>
+    </div>
+
+    <!-- PAGE 2: Custom Hinglish Perks & Nicknames -->
+    <div id="page2" class="hidden">
+      <div class="gif-box">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueG56Y3J5aW52aG53dHB1am51b3M1Y2N2b254Z2E4Y3E3eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/T86i6yDyOYz7J6dPhf/giphy.gif" alt="Cute love character" />
+      </div>
+      <span class="tag">Terms & Conditions</span>
+      <h1>Why you're lucky I like you:</h1>
+      <div class="sub-nickname">From your Murgi ka Baccha 🐣</div>
+
+      <div class="perk-list">
+        <label class="perk-item">
+          <input type="checkbox" checked onclick="return false;">
+          <span>100% ego-free — par kabhi kabhi aa jata hai, ek ghusa maarke shant kar dena 🥊😂</span>
+        </label>
+        <label class="perk-item">
+          <input type="checkbox" checked onclick="return false;">
+          <span>Zero drama (jhoot baat, bohot drame hain mere 🙈) — par loyalty toh poori hai, aur accha toh main hoon hi ✨</span>
+        </label>
+        <label class="perk-item">
+          <input type="checkbox" checked onclick="return false;">
+          <span>You don't even have to do anything—just keep existing, my Shinchan, cutie pie & jaan 🥰</span>
+        </label>
+      </div>
+
+      <button class="btn-primary" onclick="goToPage(3)">Fair enough, next ➔</button>
+    </div>
+
+    <!-- PAGE 3: The Playful Proposal -->
+    <div id="page3" class="hidden">
+      <div class="gif-box">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2x0Z2h6N3A1aHlydGJ6d3U1bnY0ZzR2amQ1Y2Q0d3J2b3B1bSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" alt="Cute cat eyes" />
+      </div>
+      <span class="tag">The Official Question</span>
+      <h1>Will you let this Murgi ka Baccha (your Chota Abbas) stay yours forever? 🐣❤️</h1>
+      <p>
+        No pressure 🔫, no complications—ab ye Ashu aapka hai. Dil de diya hai aapko, aap mere sir ke taj ho 👑. Mere fav ho aap... Mwaah janu 😘
+      </p>
+      <div class="proposal-actions">
+        <button class="btn-primary" id="yesBtn" onclick="acceptProposal()">Yes, obviously 🥰</button>
+        <button id="noBtn">No 🙃</button>
+      </div>
+      <div class="tease-toast" id="teaseText"></div>
+    </div>
+
+    <!-- PAGE 4: Celebration & Certificate -->
+    <div id="page4" class="hidden">
+      <div class="gif-box">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbW5lenZyZHI5OXM2eW95b3pmMG40cWVrMDhtNjVuM3A4dGNxa2g2dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Happy celebration" />
+      </div>
+      <span class="tag">Deal Locked In 🔒</span>
+      <h1>Good boy ! Warna fielding set kar deta 😂🔥</h1>
+      <div class="certificate">
+        <div class="certificate-title">📜 LIFETIME OWNERSHIP CERTIFICATE</div>
+        • <strong>Owner:</strong> Mere Sir Ke Taj (My Shinchan & Cutie Pie 👑)<br>
+        • <strong>Belongs to you:</strong> Ashu / Murgi ka Baccha / Chota Abbas 🐣<br>
+        • <strong>Validity:</strong> Lifetime • No refunds, no returns!
+      </div>
+      <button class="btn-primary" onclick="launchHearts()">Shower More Love 💖</button>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_PASSWORD = "zindagi";
+
+    function checkPassword() {
+      const input = document.getElementById('passwordInput').value.trim().toLowerCase();
+      const lockMessage = document.getElementById('lockMessage');
+      const card = document.getElementById('mainCard');
+
+      if (input === SECRET_PASSWORD) {
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('progressDots').classList.remove('hidden');
+        goToPage(1);
+      } else {
+        lockMessage.style.color = "#e63946";
+        lockMessage.textContent = "Galat jawab! Socho aap mere kya ho 🔫😤";
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      }
+    }
+
+    function showHint() {
+      const lockMessage = document.getElementById('lockMessage');
+      lockMessage.style.color = "#ff4d6d";
+      lockMessage.textContent = "Hint: Aap meri poori _______ ho ❤️ (7 letters, starts with Z)";
+    }
+
+    const teaseLines = [
+      "Nice try, you already don't mind it 😏",
+      "No option ka time gaya ab... chupse haan boliye 🔫😤",
+      "Bhaai please haan bol do 🥺🙏",
+      "Baba bohot pyar se aapse haan bol diye pleaseee 💖🥹",
+      "Haan bol rahe ho ya aake pair pakdun??? 😭😂"
+    ];
+    let teaseIdx = 0;
+
+    function goToPage(pageNum) {
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`page${i}`).classList.add('hidden');
+        document.getElementById(`dot${i}`).classList.remove('active');
+      }
+      document.getElementById(`page${pageNum}`).classList.remove('hidden');
+      document.getElementById(`dot${pageNum}`).classList.add('active');
+    }
+
+    const noBtn = document.getElementById('noBtn');
+    const teaseText = document.getElementById('teaseText');
+
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      noBtn.style.position = 'fixed';
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+      const randomX = Math.max(15, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(15, Math.floor(Math.random() * maxY));
+
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+
+      teaseText.textContent = teaseLines[teaseIdx];
+      teaseIdx = (teaseIdx + 1) % teaseLines.length;
+    }
+
+    noBtn.addEventListener('mouseover', dodgeNoButton);
+    noBtn.addEventListener('touchstart', dodgeNoButton);
+
+    function acceptProposal() {
+      noBtn.style.display = 'none';
+      goToPage(4);
+      launchHearts();
+    }
+
+    function launchHearts() {
+      const emojis = ['❤️', '💖', '🥰', '🐣', '👑', '😘', '🔥'];
+      for (let i = 0; i < 24; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'heart';
+          heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          heart.style.left = Math.random() * 95 + 'vw';
+          heart.style.bottom = '0px';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 100);
+      }
+    }
+  </script>
+</body>
+</html>
